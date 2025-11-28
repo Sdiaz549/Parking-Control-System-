@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controllers.AdminDashboardController"
+            stylesheets="@../css/admin-dashboard.css">
+
+    <!-- HEADER -->
+    <top>
+        <HBox spacing="20" alignment="CENTER_LEFT" styleClass="header">
+            <children>
+                <Label text="🅿️ Panel Administrador" styleClass="header-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Cerrar Sesión" onAction="#handleCerrarSesion" styleClass="btn-danger"/>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- MAIN -->
+    <center>
+        <VBox spacing="20" styleClass="main-container">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <children>
+                <HBox spacing="20">
+                    <children>
+                        <Button text="⚙️ Gestión de Operarios" onAction="#abrirOperarios" styleClass="menu-button"/>
+                        <Button text="📊 Reportes" onAction="#abrirReportes" styleClass="menu-button"/>
+                        <Button text="🚗 Historial Vehículos" onAction="#abrirHistorial" styleClass="menu-button"/>
+                    </children>
+                </HBox>
+
+                <Separator/>
+
+                <TableView fx:id="tableOperarios" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180"/>
+                        <TableColumn fx:id="colUsuario" text="Usuario" prefWidth="150"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No hay operarios registrados"/>
+                    </placeholder>
+                </TableView>
+            </children>
+        </VBox>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer">
+            <children>
+                <Label text="© 2024 Sistema de Parqueadero — Panel Administrador"/>
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>
