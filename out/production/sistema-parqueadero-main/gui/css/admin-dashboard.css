@@ -2,7 +2,7 @@
    FONDO GENERAL (IMAGEN + BLUR)
 ================================*/
 .root {
-    -fx-background-image: url("../images/nascar.jpg");   /* tu imagen */
+    -fx-background-image: url("../images/car.jpg");   /* tu imagen */
     -fx-background-size: cover;
     -fx-background-position: center;
     -fx-background-repeat: no-repeat;
@@ -16,10 +16,10 @@
 ================================*/
 .header {
     -fx-padding: 15;
-    -fx-background-color: rgba(0, 0, 0, 0.45);
+    -fx-background-color: rgba(0, 0, 0, 0.99);
     -fx-background-radius: 0 0 15 15;
     -fx-effect: dropshadow(gaussian, rgb(255, 255, 255), 18, 0.5, 0, 0);
-    -fx-border-color: rgba(0, 7, 9, 0.69);
+    -fx-border-color: rgb(255, 255, 255);
     -fx-border-width: 0 0 2 0;
 }
 
@@ -34,7 +34,7 @@
    BOTONES DEL MENÚ (Neon)
 ================================*/
 .menu-button {
-    -fx-background-color: rgba(0,0,0,0.35);
+    -fx-background-color: rgb(255, 255, 255);
     -fx-text-fill: white;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
@@ -46,7 +46,7 @@
     -fx-border-width: 2;
     -fx-border-radius: 15;
 
-    -fx-effect: dropshadow(gaussian, rgb(0, 7, 9), 16, 0.5, 0, 0);
+    -fx-effect: dropshadow(gaussian, rgb(255, 255, 255), 16, 0.5, 0, 0);
 }
 
 .menu-button:hover {
@@ -59,12 +59,12 @@
    BOTÓN ROJO (Cerrar Sesión)
 ================================*/
 .btn-danger {
-    -fx-background-color: rgba(0, 0, 0, 0.98);
+    -fx-background-color: rgba(0, 0, 0, 0.6);
     -fx-text-fill: white;
     -fx-background-radius: 15;
     -fx-padding: 10 18;
 
-    -fx-border-color: rgba(0, 7, 9, 0.69);
+    -fx-border-color: rgb(252, 249, 249);
     -fx-border-width: 2;
     -fx-border-radius: 15;
 
@@ -79,7 +79,7 @@
    TARJETAS / GLASS CONTAINERS
 ================================*/
 .main-container {
-    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-background-color: rgb(255, 255, 255);
     -fx-background-radius: 20;
     -fx-padding: 25;
     -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.3), 24, 0.6, 0, 0);

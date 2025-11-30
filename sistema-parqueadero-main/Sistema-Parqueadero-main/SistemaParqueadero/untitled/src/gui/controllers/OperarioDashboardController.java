@@ -7,6 +7,9 @@ import com.itextpdf.text.pdf.PdfWriter;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -23,6 +26,7 @@ import util.SessionManager;
 import java.awt.*;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
@@ -233,14 +237,32 @@ public class OperarioDashboardController {
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Cerrar Sesión");
         confirmacion.setHeaderText("¿Está seguro de cerrar sesión?");
+        confirmacion.setContentText("Se cerrará su sesión actual y volverá al inicio de sesión.");
 
         Optional<ButtonType> resultado = confirmacion.showAndWait();
 
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            // Cerrar sesión (por ejemplo, limpiar datos del usuario logueado)
             SessionManager.getInstance().cerrarSesion();
-            Stage stage = (Stage) lblUsuario.getScene().getWindow();
-            stage.close();
-            System.exit(0);
+
+            try {
+                // Cargar la vista de login
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/views/login.fxml"));
+                Parent root = loader.load();
+
+                // Crear una nueva escena para el login
+                Stage stage = new Stage();
+                stage.setTitle("Iniciar Sesión");
+                stage.setScene(new Scene(root));
+                stage.show();
+
+                // Cerrar la ventana actual
+                Stage currentStage = (Stage) lblUsuario.getScene().getWindow();
+                currentStage.close();
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 
